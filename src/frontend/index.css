@@ -1,0 +1,90 @@
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/assets/fonts/BricolageGrotesque.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Figtree';
+  src: url('/assets/fonts/Figtree.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0.11 0.008 265;
+    --foreground: 0.95 0.012 265;
+    --card: 0.15 0.012 265;
+    --card-foreground: 0.95 0.012 265;
+    --popover: 0.13 0.010 265;
+    --popover-foreground: 0.95 0.012 265;
+    --primary: 0.78 0.14 195;
+    --primary-foreground: 0.10 0.008 265;
+    --secondary: 0.20 0.015 265;
+    --secondary-foreground: 0.90 0.012 265;
+    --muted: 0.18 0.012 265;
+    --muted-foreground: 0.58 0.025 265;
+    --accent: 0.78 0.14 195;
+    --accent-foreground: 0.10 0.008 265;
+    --destructive: 0.60 0.22 25;
+    --destructive-foreground: 0.98 0.005 0;
+    --border: 0.22 0.018 265;
+    --input: 0.18 0.015 265;
+    --ring: 0.78 0.14 195;
+    --radius: 0.75rem;
+    --chart-1: 0.78 0.14 195;
+    --chart-2: 0.72 0.16 220;
+    --chart-3: 0.65 0.18 160;
+    --chart-4: 0.82 0.18 90;
+    --chart-5: 0.75 0.20 30;
+    --sidebar: 0.13 0.010 265;
+    --sidebar-foreground: 0.95 0.012 265;
+    --sidebar-primary: 0.78 0.14 195;
+    --sidebar-primary-foreground: 0.10 0.008 265;
+    --sidebar-accent: 0.20 0.015 265;
+    --sidebar-accent-foreground: 0.90 0.012 265;
+    --sidebar-border: 0.22 0.018 265;
+    --sidebar-ring: 0.78 0.14 195;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Figtree', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+  }
+}
+
+@layer utilities {
+  .grain-overlay {
+    position: relative;
+  }
+  .grain-overlay::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+  .media-card-hover {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .media-card-hover:hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 12px 40px -8px oklch(0 0 0 / 0.6);
+  }
+}
